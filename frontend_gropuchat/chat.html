@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NexChat — Real-time Messenger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <div class="sidebar">
+
+      <div class="sidebar-header">
+        <div class="sidebar-logo">Nex<span>Chat</span></div>
+        <div class="search-box">
+          <input type="text" id="searchEmail" placeholder="Search by email…">
+          <button id="searchButton" onclick="search(this)">Find</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Conversations</div>
+      <div id="listusers" class="chat-list"></div>
+
+    </div>
+
+    <!-- ══════════ CHAT AREA ══════════ -->
+    <div class="chat-container">
+
+      <!-- HEADER -->
+      <div class="chat-header">
+        <div class="user-info">
+          <div id="avtar1" class="avatar">?</div>
+          <div>
+            <div class="name" id="name">Select a conversation</div>
+            <div class="status" id="statusText">away</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button title="Video Call">📹</button>
+          <button title="Voice Call">📞</button>
+          <button title="Info">ℹ️</button>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state-icon">💬</div>
+          <h2>No conversation open</h2>
+          <p>Search for a user and start chatting</p>
+        </div>
+      </div>
+
+      <!-- SMART REPLIES -->
+      <div id="smartReplies"></div>
+
+      <!-- AI PREDICTIVE SUGGESTIONS -->
+      <div id="aiSuggestions"></div>
+
+      <!-- INPUT AREA -->
+      <div class="chat-input">
+        <input type="text" id="msgInput" placeholder="Type a message…">
+        <label class="file-label" for="image" title="Attach file">📎</label>
+        <input id="image" type="file">
+        <span class="file-name-chip" id="fileNameChip"></span>
+        <button class="send-btn" id="sendBtn">
+          Send
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IMAGE PREVIEW OVERLAY -->
+  <div id="imagePreviewOverlay">
+    <img id="previewImg" src="" alt="preview">
+    <a id="downloadImage" download="chat-image">⬇ Download</a>
+  </div>
+
+  <!-- CONTEXT MENU -->
+  <div id="ctxMenu">
+    <div id="ctxSave">✏️ Save nickname</div>
+  </div>
+
+  <!-- CDN SCRIPTS -->
+  <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- APP LOGIC -->
+  <script src="chat.js"></script>
+
+</body>
+</html>
